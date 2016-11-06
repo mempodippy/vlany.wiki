@@ -65,7 +65,7 @@ By using this same methodology, I can also temporarily unlink ld.so.preload duri
 ##Backdoors
 
 ###1
-###accept() backdoor (derived from Jynx2)
+###accept() backdoor
 Derived from Jynx2, this backdoor allows you to connect to any running service (such as sshd, apache, etc) via netcat to spawn a `/bin/sh` shell by using your port range (LOW_PORT + HIGH_PORT) and password defined at runtime. Unlike Jynx2, vlany allows for plaintext communications AND encrypted SSL communications via the `accept()` backdoor. Just make sure to restart the service you want to connect to after installing vlany. To connect to the `accept()` backdoor using SSL, the service you're connecting to MUST be listening with SSL, and you MUST enable the --ssl flag when running ncat to connect. Additionally, unlike Jynx2, this implementation of the accept hook backdoor isn't trash. 
 
 The only function hooked for this backdoor is `accept()`.  
