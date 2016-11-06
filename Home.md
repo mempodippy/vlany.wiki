@@ -1,4 +1,4 @@
-**Vlany** is a ring-3 ([user mode](https://en.wikipedia.org/wiki/Rootkit#User_mode)) rootkit which uses the LD_PRELOAD to make sure it loads before any dynamic library and therefore is able to hide from system administrators efficiently. 
+**Vlany** is a ring-3 ([user mode](https://en.wikipedia.org/wiki/Rootkit#User_mode)) rootkit which uses the LD_PRELOAD feature to make sure it loads before any dynamic library and therefore is able to hide from system administrators efficiently. 
 Its main focus is being stealthy and efficient, giving various tools for the user to use. It's being actively developed here on GitHub and is a completely open source for anyone to use and edit.
 
 ## Resources
