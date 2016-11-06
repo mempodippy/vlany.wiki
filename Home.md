@@ -1,1 +1,18 @@
-Welcome to the vlany wiki!
+**Vlany** is a ring-3 ([user mode](https://en.wikipedia.org/wiki/Rootkit#User_mode)) rootkit which uses the LD_PRELOAD to make sure it loads before any dynamic library and therefore is able to hide from system administrators efficiently. 
+Its main focus is being stealthy and efficient, giving various tools for the user to use. It's being actively developed here on GitHub and is a completely open source for anyone to use and edit.
+
+## Resources
+###features
+  * [Process hiding](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
+  * [User hiding](https://github.com/mempodippy/vlany/wiki/Features#user-hiding)
+  * [Network hiding](https://github.com/mempodippy/vlany/wiki/Features#network-hiding)
+  * [LXC container](https://github.com/mempodippy/vlany/wiki/Features#lxc-container)
+  * [Anti-Debug](https://github.com/mempodippy/vlany/wiki/Features#Anti-Debug)
+  * [Anti-Forensics](https://github.com/mempodippy/vlany/wiki/Features#Anti-Forensics)
+  * [Persistent (re)installation & Anti-Detection](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
+  * [Dynamic linker modifications](https://github.com/mempodippy/vlany/wiki/Features#Dynamic-linker-modifications)
+  * [Backdoors](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
+    * [accept() backdoor (derived from Jynx2)](https://github.com/mempodippy/vlany/wiki/Features#accept-backdoor)
+    * [PAM backdoor](https://github.com/mempodippy/vlany/wiki/Features#pam-backdoor)
+      * [PAM auth logger](https://github.com/mempodippy/vlany/wiki/Features#pam-auth-logger)
+  * [vlany-exclusive commands](https://github.com/mempodippy/vlany/wiki/Features#vlany-exclusive-commands)
