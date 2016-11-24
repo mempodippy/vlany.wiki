@@ -25,7 +25,7 @@ Its main focus is being stealthy and efficient, giving various tools for the use
   * Now since LD_PRELOAD obviously only applies to the current environment, we utilise the lovely little system wide implementation of LD_PRELOAD in /etc/ld.so.preload.
   * This file format follows the same format as the LD_PRELOAD environment variable, and is automatically used by every new userland process on the system.
   * The /etc/ld.so.preload file *could* be used for legitimate purposes, but it's just unlikely.
-  * Most rootkits don't do this - /etc/ld.so.preload is the default file that the dynamic linker uses to preload any required libraries - but vlany [modifies the dynamic linker](https://github.com/mempodippy/vlany/blob/master/misc/patch_ld.py)'s libraries to overwrite /etc/ld.so.preload with a new random file. So any box with an installation of vlany won't be affected by any of the data inside /etc/ld.so.preload at all - it becomes useless.
+  * Most rootkits don't do this - /etc/ld.so.preload is the default file that the dynamic linker uses to preload any required libraries - but vlany [modifies the dynamic linker](https://github.com/mempodippy/vlany/blob/master/misc/patch_ld.py)'s libraries to overwrite the /etc/ld.so.preload strings in the dynamic linker with a new random file string. So any box with an installation of vlany won't be affected by any of the data inside /etc/ld.so.preload at all - it becomes useless.
 
   * LD_PRELOAD is often used for other kinds of useful stuff, such as game hacking and debugging.
   * __Any__ library symbols can be hooked, such as the [libx11](http://www.linuxfromscratch.org/blfs/view/svn/x/x7lib.html) symbols.
