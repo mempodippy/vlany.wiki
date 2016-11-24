@@ -28,7 +28,7 @@ Its main focus is being stealthy and efficient, giving various tools for the use
   * Most rootkits don't do this - /etc/ld.so.preload is the default file that the dynamic linker uses to preload any required libraries - but vlany modifies the dynamic linker's libraries to overwrite /etc/ld.so.preload with a new random file. So any box with an installation of vlany won't be affected by any of the data inside /etc/ld.so.preload at all - it becomes useless.
 
   * LD_PRELOAD is often used for other kinds of useful stuff, such as game hacking and debugging.
-  * __Any__ library symbols can be hooked, such as the libX symbols.
+  * __Any__ library symbols can be hooked, such as the [libX](http://www.linuxfromscratch.org/blfs/view/svn/x/x7lib.html) symbols.
 
 ## Learning materials
 * http://haxelion.eu/article/LD_NOT_PRELOADED_FOR_REAL/
