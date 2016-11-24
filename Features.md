@@ -27,15 +27,15 @@ reinstates all chattr permissions on default rootkit files in your hidden direct
 
 All processes spawned in an owner shell are hidden by the use of the magic GID. For example, a user with the GID of 1337 spawning a bash shell will also give that bash shell process a GID of 1337. Simple enough right?  Let's say the magic GID is in fact 1337. A normal user spawning a bash shell will give that process a GID of, let's say, 1000. So that's not a rootkit-related process. However, if a user with the magic GID spawns a bash shell, they'll give that process a GID of 1337. vlany sees that the process has a GID of 1337, and therefore hides it from any regular user.
 
-GID based process hiding is much more reliable than what Azazel attempted. Azazel relied on the contents of /proc/id/environ to determine if a process is hidden or not by using the special environment variable. This works... but not for normal non-root users. If a normal user was to view the running processes, they wouldn't have the correct permissions to open the cmd line entry for reading, and so the process would show up anyway. Protecting the entire proc dir with a magic GID prevents any user, root or normal, from even opening the proc dir.
+GID based process hiding is much more reliable than what Azazel attempted. Azazel relied on the contents of /proc/id/environ to determine if a process is hidden or not by using the special environment variable. This works... but not for normal non-root users. If a normal user was to view the running processes, they wouldn't have the correct permissions to open the environ entry for reading, and so the process would show up anyway. Protecting the entire proc dir with a magic GID prevents any user, root or normal, from even opening the proc dir.
 
 
 ##User hiding
-vlany hooks `getutent()`, `getutxent()`, and `pututline()` in order to hide backdoor user existence on the system. This only applies to the   PAM backdoor however, since the `accept()` backdoor relies on a reverse shell which inherits the permissions of whatever service you're connecting to.
+vlany hooks the [utmp symbols](https://linux.die.net/man/3/getutent) in order to hide backdoor user existence on the system. This only applies to the   PAM backdoor however, since the `accept()` backdoor relies on a [reverse shell](http://pentestmonkey.net/cheat-sheet/shells/reverse-shell-cheat-sheet) which inherits the permissions of whatever service you're connecting to.
 
 
 ##Network hiding
- vlany hides connections from source ports of the PAM backdoor port or any source ports between the accept low and high backdoor accepted range. Only one connection can be made at a time from the hidden ports. Being connected to the PAM backdoor under the hidden port and the accepted backdoor at the same time will cause one of the "hidden" ports to be visible. I'm uncertain of why this bug exists. But it's easily avoidable. vlany now hooks libpcap functions to avoid network packet sniffing. I'm currently working on hiding LXC container network interfaces from ifconfig and other similar utils.
+vlany hides connections from source ports of the PAM backdoor port or any source ports between the accept low and high backdoor accepted range. Only one connection can be made at a time from the hidden ports. Being connected to the PAM backdoor under the hidden port and the accepted backdoor at the same time will cause one of the "hidden" ports to be visible. I'm uncertain of why this bug exists. But it's easily avoidable. vlany now hooks [libpcap](https://sourceforge.net/projects/libpcap/) functions to avoid network packet sniffing. I'm currently working on hiding [LXC container](https://linuxcontainers.org/) network interfaces from ifconfig and other similar utils.
 
 
 ##LXC container
