@@ -10,7 +10,7 @@ Its main focus is being stealthy and efficient, giving various tools for the use
   * [Anti-Debug](https://github.com/mempodippy/vlany/wiki/Features#Anti-Debug)
   * [Anti-Forensics](https://github.com/mempodippy/vlany/wiki/Features#Anti-Forensics)
   * [Persistent (re)installation & Anti-Detection](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
-  * [Dynamic linker modifications](https://github.com/mempodippy/vlany/wiki/Features#Dynamic-linker-modifications)
+  * [Dynamic linker modifications](https://github.com/mempodippy/vlany/wiki/Features#dynamic-linker-modifications)
   * [Backdoors](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
     * [accept() backdoor (derived from Jynx2)](https://github.com/mempodippy/vlany/wiki/Features#accept-backdoor)
     * [PAM backdoor](https://github.com/mempodippy/vlany/wiki/Features#pam-backdoor)
