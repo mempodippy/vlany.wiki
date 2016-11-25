@@ -62,6 +62,11 @@ Since the rootkit's shared library constructor and destructor gets called at the
 By using this same methodology, I can also temporarily unlink ld.so.preload during a process' runtime, and then rewrite ld.so.preload once the process has finished executing. vlany checks if chkproc (a counterpart of chkrootkit), rkhunter, unhide, or ldd are being executed, and if they are, vlany temporarily removes ld.so.preload so that these tools don't detect us and alert the sysadmin running the tool. Theoretically, vlany can hide from literally anything by doing this.
 
 ##Dynamic linker modifications
+
+[patch_ld.py](https://github.com/mempodippy/vlany/blob/master/misc/patch_ld.py)  
+By modifying the dynamic linker's libraries, we're able to overwrite any occurrences of "/etc/ld.so.preload" with our own file location. This nullifies the functionality of /etc/ld.so.preload, so trying to remove, write, or read /etc/ld.so.preload will prove fruitless if attempting to remove any LD_PRELOAD malware on a box.  
+The only easy way to revert the dynamic linker libraries back to normality is by using the same method as patch_ld.py, but the 'new' ld.so.preload file location has to be available to whoever's trying to fix the dynamic linker. It can easily be discovered by running 'strings' on the dynamic linker libraries.
+
 ##Backdoors
 
 ###1
