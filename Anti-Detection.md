@@ -71,4 +71,49 @@ root@debian:~# rm /sbin/.Zappyn7R
 rm: cannot remove ‘/sbin/.Zappyn7R’: No such file or directory
 root@debian:~#
 ```
- * Back on a regular root account, we can see that the new preload file is also hidden from userland. Only those with access to an owner shell can see this file.
+ * Back on a regular root account, we can see that the new preload file is also hidden from userland. Only those with access to an owner shell can access this file.
+ * However, reading the strings of the dynamic linker libraries can reveal the location of the new file.
+```
+tmp@debian:~$ strings /lib/ld-linux.so.2
+uTi7J
+|F:m
+_rtld_global
+_dl_find_dso_for_object
+_dl_make_stack_executable
+__libc_stack_end
+__libc_memalign
+malloc
+_dl_deallocate_tls
+__libc_enable_secure
+_dl_get_tls_static_info
+calloc
+_dl_debug_state
+_dl_argv
+_dl_allocate_tls_init
+_rtld_global_ro
+realloc
+_dl_tls_setup
+_dl_rtld_di_serinfo
+_dl_mcount
+_dl_allocate_tls
+___tls_get_addr
+_r_debug
+free
+ld-linux.so.2
+...
+/sbin/.Zappyn7R 
+dl_main
+elf_machine_rel_relative
+elf_dynamic_do_Rel
+cannot allocate name record
+dl-load.c
+lastp != ((void *)0)
+cannot read file data
+ELF file ABI version invalid
+invalid ELF header
+internal error
+nonzero padding in e_ident
+...
+tmp@debian:~$
+```
+ * Just as a normal user, we can see the location of the new preload file, "/sbin/.Zappyn7R", in place of where "/etc/ld.so.preload" would be.
