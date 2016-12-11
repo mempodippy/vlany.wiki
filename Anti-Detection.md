@@ -1,7 +1,7 @@
 # libdl hooks
  * A somewhat more reliable and in-depth method of detecting LD_PRELOAD malware is by using the functions from libdl to check and compare symbols and their addresses in the current process.
  * By comparing symbol addresses, we're able to tell if a symbol has been hooked by malware or not.
- * [detect_preload.c](https://github.com/mempodippy/vlany/blob/master/misc/detect_preload.c#L48) uses dlsym to resolve symbol addresses, and then compares the current symbol address to the address of the symbol in libc.
+ * [detect_preload.c](https://github.com/mempodippy/vlany/blob/master/misc/detect_preload.c#L48) uses dlsym to resolve symbol addresses, and then compares the current symbol address to the address of the same symbol in libc.
  * If the addresses do not match, then something is causing another new(er) symbol to be called.
  * vlany hides from this kind of detection however by [hooking the libdl symbols](https://github.com/mempodippy/vlany/tree/master/symbols/hiding/libdl) responsible for detecting LD_PRELOAD malware.
 
