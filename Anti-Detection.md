@@ -42,7 +42,8 @@ root@debian:~# ldd /bin/echo
 root@debian:~#
 ```
 As you can see, the output that ldd provides is the exact same to the expected output. That's because execve was being called as root, and we can open, write, read and remove any files we need to. Once the process is finished, the preload file is rewritten and it's like nothing even happened. vlany just isn't installed for this very short period of time.  
-It's not all positives either. A background process could exploit this feature of vlany, so that it's never installed. Something as simple as `while true; do ldd /bin/echo; done` in bash will temporarily break vlany until all the ldd processes are killed.
+  
+It's not all positive though. A background process could exploit this feature of vlany, so that it's never really installed. Something as simple as `while true; do ldd /bin/echo; done` in bash will temporarily break vlany until all the ldd processes are killed.
 
 # Dynamic linker modification
  * By modifying the dynamic linker libraries, we can make it more of a challenge for whoever's looking for us.
