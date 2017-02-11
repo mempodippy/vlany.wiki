@@ -9,7 +9,7 @@ Its main focus is being stealthy and efficient, giving various tools for the use
   * [LXC container](https://github.com/mempodippy/vlany/wiki/Features#lxc-container)
   * [Anti-Debug](https://github.com/mempodippy/vlany/wiki/Features#anti-Debug)
   * [Anti-Forensics](https://github.com/mempodippy/vlany/wiki/Features#anti-Forensics)
-  * [Persistent (re)installation & Anti-Detection](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
+  * [Persistent (re)installation & Anti-Detection](https://github.com/mempodippy/vlany/wiki/Features#persistent-reinstallation--anti-detection)
   * [Dynamic linker modifications](https://github.com/mempodippy/vlany/wiki/Features#dynamic-linker-modifications)
   * [Backdoors](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
     * [accept() backdoor (derived from Jynx2)](https://github.com/mempodippy/vlany/wiki/Features#accept-backdoor)
