@@ -2,7 +2,7 @@
 Its main focus is being stealthy and efficient, giving various tools for the user to use. It's being actively developed here on GitHub and is a completely open source for anyone to use and edit.  
 
 ## Resources
-###Features
+### Features
   * [Process hiding](https://github.com/mempodippy/vlany/wiki/Features#process-hiding)
   * [User hiding](https://github.com/mempodippy/vlany/wiki/Features#user-hiding)
   * [Network hiding](https://github.com/mempodippy/vlany/wiki/Features#network-hiding)
@@ -15,6 +15,7 @@ Its main focus is being stealthy and efficient, giving various tools for the use
     * [accept() backdoor (derived from Jynx2)](https://github.com/mempodippy/vlany/wiki/Features#accept-backdoor)
     * [PAM backdoor](https://github.com/mempodippy/vlany/wiki/Features#pam-backdoor)
       * [PAM auth logger](https://github.com/mempodippy/vlany/wiki/Features#pam-auth-logger)
+    * [snodew reverse shell backdoor](https://github.com/mempodippy/snodew)
   * [vlany-exclusive commands](https://github.com/mempodippy/vlany/wiki/Features#vlany-exclusive-commands)
 
 ## LD_PRELOAD
